@@ -294,7 +294,9 @@ function glAnim() {
   if (!reduce) {
     let prev = null; try { const v = window.sessionStorage.getItem('gl-nav'); if (v !== null) prev = parseInt(v, 10); } catch (e) {}
     const ci = curIdx(); const dir = prev === null || ci < 0 ? 0 : Math.sign(ci - prev);
-    if (dir) pageParts().forEach((el) => { try { el.animate([{ opacity: 0, transform: 'translateX(' + (dir * 28) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch (e) {} });
+    if (dir) { const parts = pageParts(); parts.forEach((el) => { el.style.opacity = '0'; }); const run = () => parts.forEach((el) => { try { el.style.opacity = ''; el.animate([{ opacity: 0, transform: 'translateX(' + (dir * 20) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch (e) { el.style.opacity = ''; } }); const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve(); Promise.race([ready, new Promise((r) => setTimeout(r, 220))]).then(() => requestAnimationFrame(() => requestAnimationFrame(run))); }
+  // Préchargement des autres pages : la page suivante arrive plus vite.
+  try { const seen = {}; const pf = (href) => { if (!href || seen[href] || !/\.html(\?|#|$)/.test(href) || /^https?:/.test(href)) return; seen[href] = 1; const l = d.createElement('link'); l.rel = 'prefetch'; l.href = href; d.head.appendChild(l); }; const all = () => d.querySelectorAll('a[href]').forEach((a) => pf(a.getAttribute('href'))); (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(all); d.addEventListener('pointerover', (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (a) pf(a.getAttribute('href')); }, { passive: true }); } catch (e) {}
   }
   let leaving = false;
   const glGo = (link, dir) => {

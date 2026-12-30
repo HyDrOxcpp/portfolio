@@ -611,20 +611,43 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { exp: null, trek: 0, rot: 350, tilt: 24, dest: null, target: null, zoom: 1, zt: 1 }; }
   componentDidMount() {
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.glGlobeVis = true;
+    setTimeout(() => { try { const g = document.querySelector('svg[aria-label^="Globe"]'); if (g && 'IntersectionObserver' in window) new IntersectionObserver((es) => { this.glGlobeVis = es[0].isIntersecting; }, { rootMargin: '80px' }).observe(g); } catch (e) {} }, 300);
     this.timer = setInterval(() => {
+      if (!this.glGlobeVis || document.hidden) return;
       const s = this.state;
       const nz = Math.abs(s.zt - s.zoom) > 0.005 ? s.zoom + (s.zt - s.zoom) * 0.14 : s.zt;
       if (s.target) {
         const dl = norm(s.target.lon - s.rot + 180) - 180, dp = s.target.lat - s.tilt;
         if (Math.abs(dl) < 0.2 && Math.abs(dp) < 0.2) this.setState({ rot: norm(s.target.lon), tilt: s.target.lat, target: null, zoom: nz });
-        else this.setState({ rot: norm(s.rot + dl * 0.14), tilt: s.tilt + dp * 0.14, zoom: nz });
+        else this.glGlobeSet({ rot: norm(s.rot + dl * 0.14), tilt: s.tilt + dp * 0.14, zoom: nz });
       } else if (!s.dest && !this.reduce) {
-        this.setState({ rot: norm(s.rot - 0.5), zoom: nz });
+        this.glGlobeSet({ rot: norm(s.rot - 0.5), zoom: nz });
       } else if (nz !== s.zoom) {
-        this.setState({ zoom: nz });
+        this.glGlobeSet({ zoom: nz });
       }
     }, 50);
   }
+
+  glGlobePatch() {
+    try {
+      const svg = document.querySelector('svg[aria-label^="Globe"]'); if (!svg) return false;
+      const g = svg.querySelector('g[clip-path]'); if (!g) return false;
+      const v = this.renderVals(); const kids = g.children;
+      const need = v.dots.length + 2 + v.arcs.length + v.markers.length * 3;
+      if (kids.length !== need) return false;
+      let k = 0; const set = (e, a, val) => { val = String(val); if (e.getAttribute(a) !== val) e.setAttribute(a, val); };
+      v.dots.forEach((d) => { const e = kids[k++]; set(e, 'd', d.d); set(e, 'stroke-opacity', d.op); });
+      let e = kids[k++]; set(e, 'd', v.coastD); set(e, 'stroke-opacity', v.coastOp);
+      e = kids[k++]; set(e, 'd', v.borderD); set(e, 'stroke-opacity', v.borderOp);
+      v.arcs.forEach((a) => { const x = kids[k++]; set(x, 'd', a.d); set(x, 'stroke-opacity', a.op); set(x, 'stroke-width', a.w); });
+      v.markers.forEach((m) => { let c = kids[k++]; set(c, 'cx', m.cx); set(c, 'cy', m.cy); set(c, 'stroke-opacity', m.ring);
+        c = kids[k++]; set(c, 'cx', m.cx); set(c, 'cy', m.cy); set(c, 'r', m.r);
+        const t = kids[k++]; set(t, 'x', m.tx); set(t, 'y', m.ty); set(t, 'text-anchor', m.anchor); set(t, 'fill', m.fill); if (t.textContent !== String(m.label)) t.textContent = m.label; });
+      return true;
+    } catch (err) { return false; }
+  }
+  glGlobeSet(p) { Object.assign(this.state, p); if (!this.glGlobePatch()) this.setState({ ...p }); }
   componentWillUnmount() { clearInterval(this.timer); }
   renderVals() {
     const st = this.state;

@@ -182,6 +182,12 @@ html:not([data-theme="light"]) .gl-ghost{background:rgba(44,44,44,.86);border-co
 body{padding-bottom:84px}
 }
 @media (prefers-reduced-motion: reduce){.gl-rail,.gl-lbl,.gl-txt{transition:none}.gl-mono::after,.gl-rail.gl-intro{animation:none}}
+
+@media (max-width:760px){
+.gl-steps{grid-template-columns:1fr!important;padding-top:0!important;padding-left:30px;gap:24px!important}
+.gl-steps-line{top:8px!important;bottom:8px;left:6px!important;right:auto!important;width:2px!important;height:auto!important;background:linear-gradient(180deg,var(--acc),#C6C6C2 45%)!important}
+.gl-steps-dot{top:3px!important;left:-30px!important}
+}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #222222; background-color: #E9E9E6; min-height: 100vh">
@@ -195,7 +201,7 @@ body{padding-bottom:84px}
 <div style="position: relative; z-index: 1; flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acc)">✦ Disponible · stage mai – juin 2027 · alternance sept. 2027</p>
 <h1 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(28px, 6.2vw, 88px); line-height: 0.98; letter-spacing: -0.02em; overflow-wrap: anywhere"><span style="display: block; color: #222222">Électronique</span><span style="display: block; color: #7A7D82">Embarquée</span></h1>
-<p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #3A3D42; min-height: 24px"><span aria-hidden="true">{{typed}}</span><span class="blink" aria-hidden="true" style="animation: blink 1s steps(1) infinite">_</span></p>
+<p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #3A3D42; min-height: 24px"><span aria-hidden="true" class="gl-typed"></span><span class="blink" aria-hidden="true" style="animation: blink 1s steps(1) infinite">_</span></p>
 <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A4D53; max-width: 520px">Gabin Lochard, étudiant en BUT GEII à l'IUT de Montpellier-Sète. Je conçois des cartes électroniques, je les soude, je les programme et je les teste.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px">
 <a class="btn-acc" href="projets.html" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid #222222; background: #222222; color: #F5F5F5; text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 10px">Voir mes projets</a>
@@ -243,10 +249,10 @@ body{padding-bottom:84px}
 
 <section class="rv" style="max-width: 1180px; margin: 0 auto; padding: 40px 32px 24px">
 <p style="margin: 0 0 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: var(--acc)">PROCHAINES ÉTAPES</p>
-<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px; padding-top: 26px">
-<div aria-hidden="true" style="position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--acc), #C6C6C2 45%)"></div>
+<div class="gl-steps" style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px; padding-top: 26px">
+<div class="gl-steps-line" aria-hidden="true" style="position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--acc), #C6C6C2 45%)"></div>
 <sc-for list="{{animSteps}}" as="st" hint-placeholder-count="3">
-<div style="position: relative; display: flex; flex-direction: column; gap: 4px"><span aria-hidden="true" style="position: absolute; top: -25px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: {{st.dot}}; border: 2px solid {{st.ring}}; box-sizing: border-box"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--acc)">{{st.when}}</span><span style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">{{st.what}}</span><span style="font-size: 14px; color: #4A4D53">{{st.where}}</span></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 4px"><span class="gl-steps-dot" aria-hidden="true" style="position: absolute; top: -25px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: {{st.dot}}; border: 2px solid {{st.ring}}; box-sizing: border-box"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--acc)">{{st.when}}</span><span style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">{{st.what}}</span><span style="font-size: 14px; color: #4A4D53">{{st.where}}</span></div>
 </sc-for>
 </div>
 </section>
@@ -304,11 +310,17 @@ const ANIM_STEPS = [{"when": "AUJOURD’HUI", "what": "BUT2 GEII · ESE", "where
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { w: 0, c: 0 }; }
   componentDidMount() {
-    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ c: 99 }); return; }
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(() => { const e = document.querySelector('.gl-typed'); if (e) e.textContent = gw()[0]; }, 0); return; }
+    let w = 0, c = 0;
+    const el = () => document.querySelector('.gl-typed');
     this.timer = setInterval(() => {
-      const word = gw()[this.state.w % gw().length];
-      if (this.state.c < word.length + 12) this.setState({ c: this.state.c + 1 });
-      else this.setState({ w: this.state.w + 1, c: 0 });
+      const e = el(); if (!e) return;
+      if (document.hidden) return;
+      const word = gw()[w % gw().length];
+      if (c < word.length + 12) c += 1; else { w += 1; c = 0; }
+      const cur = gw()[w % gw().length];
+      const t = cur.slice(0, Math.min(c, cur.length));
+      if (e.textContent !== t) e.textContent = t;
     }, 90);
   }
   componentWillUnmount() { clearInterval(this.timer); }
