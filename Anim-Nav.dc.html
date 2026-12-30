@@ -76,6 +76,19 @@ html:not([data-theme="light"]) .gl-ghost{background:rgba(44,44,44,.86);border-co
 .gl-theme{padding:0 12px}
 body{padding-bottom:84px}
 }
+html,body{overflow-x:clip}
+@media (max-width:760px){
+.gl-top .gl-item svg{display:block!important}
+.gl-top .gl-tools{display:flex!important}
+.gl-top .gl-items{margin:0!important;gap:4px!important;flex:none!important;justify-content:center!important}
+.gl-rail.gl-top,.gl-rail.gl-top:hover,.gl-rail.gl-top:focus-within{justify-content:center!important;gap:4px!important}
+.gl-top .gl-item{padding:0 14px!important;min-height:44px!important}
+.gl-item{min-height:44px}
+.flink{display:inline-block;padding:9px 0}
+.rc-nav button{width:42px!important;height:42px!important}
+.rc-lbl,.rc-who,.rc-pill,.rc-cnt,.rc-step .num,.rc-step .p,.rc-blk .k,.rc-row .r,.rc-3dhint,.rc-tl .w{font-size:12px!important}
+[style*="font-size: 10px"],[style*="font-size: 10.5px"],[style*="font-size: 11px"],[style*="font-size:10px"],[style*="font-size:10.5px"],[style*="font-size:11px"]{font-size:12px!important}
+}
 @media (prefers-reduced-motion: reduce){.gl-rail,.gl-lbl,.gl-txt{transition:none}.gl-mono::after,.gl-rail.gl-intro{animation:none}}
 </style>
 <style>
