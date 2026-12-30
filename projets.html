@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projets — Gabin Lochard</title>
+<meta name="description" content="Cartes électroniques conçues sous KiCad, programmation STM32 et projets d’équipe en BUT GEII.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gabin Lochard — Portfolio">
+<meta property="og:title" content="Projets — Gabin Lochard">
+<meta property="og:description" content="Cartes électroniques conçues sous KiCad, programmation STM32 et projets d’équipe en BUT GEII.">
+<meta property="og:url" content="https://hydroxcpp.github.io/portfolio/projets.html">
+<meta property="og:image" content="https://hydroxcpp.github.io/portfolio/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -563,9 +574,9 @@ const TOOL = (mono, name, what, logo, img) => ({ mono, name, what, border: '1px 
 const ANIM_CATS = [
         { cat: 'CONCEPTION ET SIMULATION', tools: [TOOL('Ki', 'KiCad', 'PCB et schémas électriques', 'kicad'), TOOL('QET', 'QElectroTech', 'Schémas électriques', null, 'img/logo-qelectrotech.png'), TOOL('PS', 'PSIM', 'Simulation d\'électronique de puissance', null, 'img/logo-psim.png'), TOOL('F', 'Fusion 360', 'Modélisation 3D (en apprentissage)', 'autodesk'), TOOL('B', 'Blender', 'Modélisation et rendu 3D (en apprentissage)', 'blender')] },
         { cat: 'PROGRAMMATION', tools: [TOOL('C++', 'C / C++', 'Programmation embarquée', 'cpp'), TOOL('ST', 'STM32CubeIDE', 'Programmation STM32', 'st'), TOOL('ST', 'STM32CubeMX', 'Configuration STM32', 'st'), TOOL('Q', 'Quartus', 'Circuits logiques et VHDL', null, 'img/logo-quartus.png')] },
-        { cat: 'AUTRES OUTILS', tools: [TOOL('CE', 'Control Expert', 'Automatisme : Ladder et Grafcet', 'schneider'), TOOL('365', 'Microsoft 365', 'Word, Excel, PowerPoint', null, 'img/logo-office365.png'), TOOL('AI', 'Claude', 'IA : documentation, débogage et aide au développement', 'claude')] }
+        { cat: 'AUTRES OUTILS', tools: [TOOL('CE', 'Control Expert', 'Automatisme : Ladder et Grafcet', 'schneider')] }
       ];
-const ANIM_ORDER = ['C / C++', 'KiCad', 'STM32CubeIDE', 'STM32CubeMX', 'Quartus', 'Fusion 360', 'Blender', 'Microsoft 365', 'PSIM', 'Control Expert', 'QElectroTech', 'Claude'];
+const ANIM_ORDER = ['C / C++', 'KiCad', 'STM32CubeIDE', 'STM32CubeMX', 'Quartus', 'Fusion 360', 'Blender', 'PSIM', 'Control Expert', 'QElectroTech'];
 const ANIM_FLAT = ANIM_CATS.flatMap((g) => g.tools.map((t) => ({ ...t, cat: g.cat }))).sort((a, b) => { const r = (x) => { const i = ANIM_ORDER.indexOf(x.name); return i < 0 ? 99 : i; }; return r(a) - r(b); });
 const ANIM_ROW = (a) => { const b = a.map((t, i) => ({ ...t, full: true, bare: false })); return b.map((t) => ({ ...t, hid: 'false' })).concat(b.map((t) => ({ ...t, hid: 'true' }))); };
 class Component extends DCLogic {
@@ -627,7 +638,7 @@ class Component extends DCLogic {
       toolCats: [
         { cat: 'CONCEPTION ET SIMULATION', tools: [TOOL('Ki', 'KiCad', 'PCB et schémas électriques', 'kicad'), TOOL('QET', 'QElectroTech', 'Schémas électriques', null, 'img/logo-qelectrotech.png'), TOOL('PS', 'PSIM', 'Simulation d\'électronique de puissance', null, 'img/logo-psim.png'), TOOL('F', 'Fusion 360', 'Modélisation 3D (en apprentissage)', 'autodesk'), TOOL('B', 'Blender', 'Modélisation et rendu 3D (en apprentissage)', 'blender')] },
         { cat: 'PROGRAMMATION', tools: [TOOL('C++', 'C / C++', 'Programmation embarquée', 'cpp'), TOOL('ST', 'STM32CubeIDE', 'Programmation STM32', 'st'), TOOL('ST', 'STM32CubeMX', 'Configuration STM32', 'st'), TOOL('Q', 'Quartus', 'Circuits logiques et VHDL', null, 'img/logo-quartus.png')] },
-        { cat: 'AUTRES OUTILS', tools: [TOOL('CE', 'Control Expert', 'Automatisme : Ladder et Grafcet', 'schneider'), TOOL('365', 'Microsoft 365', 'Word, Excel, PowerPoint', null, 'img/logo-office365.png'), TOOL('AI', 'Claude', 'IA : documentation, débogage et aide au développement', 'claude')] }
+        { cat: 'AUTRES OUTILS', tools: [TOOL('CE', 'Control Expert', 'Automatisme : Ladder et Grafcet', 'schneider')] }
       ]
     };
   }
